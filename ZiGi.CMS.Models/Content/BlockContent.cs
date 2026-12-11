@@ -6,5 +6,5 @@ public class BlockContent
 {
     [Key]
     public Guid Id { get; set; }
-    public virtual IList<Translation> Translations { get; set; }
+    public virtual IList<Translation> Translations { get; } = [];
 }
