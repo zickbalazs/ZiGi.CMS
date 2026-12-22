@@ -11,6 +11,11 @@
       <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
       <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
       <PackageReference Include="Microsoft.Extensions.Hosting" Version="11.0.1" />
+      <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\ZiGi.CMS.Models\ZiGi.CMS.Models.csproj" />
     </ItemGroup>
 
 </Project>
