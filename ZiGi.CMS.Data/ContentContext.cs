@@ -17,4 +17,5 @@ public class ContentContext(DbContextOptions options) : DbContext(options)
     public DbSet<Title> PostTitles { get; set; }
     public DbSet<Category> Categories { get; set; }
     public DbSet<CalendarEvent> Events { get; set; }
+    public DbSet<SystemVariables> Vars { get; set; }  
 }

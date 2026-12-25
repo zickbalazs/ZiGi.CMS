@@ -12,4 +12,5 @@ public class Translation
     public Guid Id { get; set; }
     public required string Content { get; set; }
     public virtual Language Language { get; set; } = null!;
+    public virtual BlockContent Block { get; set; } = null!;
 }
