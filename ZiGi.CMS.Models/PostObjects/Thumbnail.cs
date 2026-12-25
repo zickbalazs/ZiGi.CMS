@@ -9,6 +9,10 @@ public class Thumbnail
     public ThumbnailFit Fit { get; set; }
     [Required]
     public string MediaUrl { get; set; } = null!;
+
+    public string? AlternateText { get; set; } = null;
+
+    public bool IsMarkedForDeletion { get; set; } = false;
 }
 
 public enum ThumbnailFit
