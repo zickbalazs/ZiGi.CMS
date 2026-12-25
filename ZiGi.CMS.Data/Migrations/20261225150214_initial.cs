@@ -74,6 +74,23 @@ namespace ZiGi.CMS.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
+                name: "Media",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    Url = table.Column<string>(type: "text", nullable: false),
+                    AlternateText = table.Column<string>(type: "text", nullable: true),
+                    MarkedForDeletion = table.Column<bool>(type: "boolean", nullable: false),
+                    MediaType = table.Column<int>(type: "integer", nullable: false),
+                    UploadedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
+                    MarkedForDeletionAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Media", x => x.Id);
+                });
+
+            migrationBuilder.CreateTable(
                 name: "PostSummaries",
                 columns: table => new
                 {
@@ -82,21 +99,6 @@ namespace ZiGi.CMS.Data.Migrations
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_PostSummaries", x => x.Id);
-                });
-
-            migrationBuilder.CreateTable(
-                name: "PostThumbnails",
-                columns: table => new
-                {
-                    Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    Fit = table.Column<int>(type: "integer", nullable: false),
-                    MediaUrl = table.Column<string>(type: "text", nullable: false),
-                    AlternateText = table.Column<string>(type: "text", nullable: true),
-                    IsMarkedForDeletion = table.Column<bool>(type: "boolean", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_PostThumbnails", x => x.Id);
                 });
 
             migrationBuilder.CreateTable(
@@ -139,42 +141,20 @@ namespace ZiGi.CMS.Data.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Post",
+                name: "PostThumbnails",
                 columns: table => new
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
-                    EditedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
-                    IsPublished = table.Column<bool>(type: "boolean", nullable: false),
-                    IsIndexed = table.Column<bool>(type: "boolean", nullable: false),
-                    CategoryId = table.Column<Guid>(type: "uuid", nullable: false),
-                    TitleId = table.Column<Guid>(type: "uuid", nullable: false),
-                    SummaryId = table.Column<Guid>(type: "uuid", nullable: false),
-                    ThumbnailId = table.Column<Guid>(type: "uuid", nullable: true)
+                    Fit = table.Column<int>(type: "integer", nullable: false),
+                    MediaId = table.Column<Guid>(type: "uuid", nullable: false)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Post", x => x.Id);
+                    table.PrimaryKey("PK_PostThumbnails", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_Post_Categories_CategoryId",
-                        column: x => x.CategoryId,
-                        principalTable: "Categories",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Post_PostSummaries_SummaryId",
-                        column: x => x.SummaryId,
-                        principalTable: "PostSummaries",
-                        principalColumn: "Id",
-                        onDelete: ReferentialAction.Cascade);
-                    table.ForeignKey(
-                        name: "FK_Post_PostThumbnails_ThumbnailId",
-                        column: x => x.ThumbnailId,
-                        principalTable: "PostThumbnails",
-                        principalColumn: "Id");
-                    table.ForeignKey(
-                        name: "FK_Post_PostTitles_TitleId",
-                        column: x => x.TitleId,
-                        principalTable: "PostTitles",
+                        name: "FK_PostThumbnails_Media_MediaId",
+                        column: x => x.MediaId,
+                        principalTable: "Media",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
@@ -227,6 +207,47 @@ namespace ZiGi.CMS.Data.Migrations
                         column: x => x.TitleId,
                         principalTable: "PostTitles",
                         principalColumn: "Id");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Post",
+                columns: table => new
+                {
+                    Id = table.Column<Guid>(type: "uuid", nullable: false),
+                    EditedAt = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
+                    IsPublished = table.Column<bool>(type: "boolean", nullable: false),
+                    IsIndexed = table.Column<bool>(type: "boolean", nullable: false),
+                    CategoryId = table.Column<Guid>(type: "uuid", nullable: false),
+                    TitleId = table.Column<Guid>(type: "uuid", nullable: false),
+                    SummaryId = table.Column<Guid>(type: "uuid", nullable: false),
+                    ThumbnailId = table.Column<Guid>(type: "uuid", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Post", x => x.Id);
+                    table.ForeignKey(
+                        name: "FK_Post_Categories_CategoryId",
+                        column: x => x.CategoryId,
+                        principalTable: "Categories",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Post_PostSummaries_SummaryId",
+                        column: x => x.SummaryId,
+                        principalTable: "PostSummaries",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
+                    table.ForeignKey(
+                        name: "FK_Post_PostThumbnails_ThumbnailId",
+                        column: x => x.ThumbnailId,
+                        principalTable: "PostThumbnails",
+                        principalColumn: "Id");
+                    table.ForeignKey(
+                        name: "FK_Post_PostTitles_TitleId",
+                        column: x => x.TitleId,
+                        principalTable: "PostTitles",
+                        principalColumn: "Id",
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -331,6 +352,11 @@ namespace ZiGi.CMS.Data.Migrations
                 column: "TagsId");
 
             migrationBuilder.CreateIndex(
+                name: "IX_PostThumbnails_MediaId",
+                table: "PostThumbnails",
+                column: "MediaId");
+
+            migrationBuilder.CreateIndex(
                 name: "IX_Translations_BlockId",
                 table: "Translations",
                 column: "BlockId");
@@ -402,6 +428,9 @@ namespace ZiGi.CMS.Data.Migrations
 
             migrationBuilder.DropTable(
                 name: "PostTitles");
+
+            migrationBuilder.DropTable(
+                name: "Media");
         }
     }
 }

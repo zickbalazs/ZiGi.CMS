@@ -1,0 +1,14 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net10.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\ZiGi.CMS.Data\ZiGi.CMS.Data.csproj" />
+      <ProjectReference Include="..\ZiGi.CMS.Models\ZiGi.CMS.Models.csproj" />
+    </ItemGroup>
+
+</Project>

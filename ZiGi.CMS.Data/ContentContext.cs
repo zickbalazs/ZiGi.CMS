@@ -10,6 +10,7 @@ public class ContentContext(DbContextOptions options) : DbContext(options)
     public DbSet<Language> Languages { get; set; }
     public DbSet<Translation> Translations { get; set; }
     public DbSet<Tag> Tags { get; set; }
+    public DbSet<Media> Media { get; set; }
     public DbSet<BlockContent> BlockContents { get; set; }
     public DbSet<Block> Blocks { get; set; }
     public DbSet<Summary> PostSummaries { get; set; }

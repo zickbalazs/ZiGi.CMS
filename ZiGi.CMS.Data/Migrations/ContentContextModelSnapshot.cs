@@ -203,6 +203,36 @@ namespace ZiGi.CMS.Data.Migrations
                     b.ToTable("Translations");
                 });
 
+            modelBuilder.Entity("ZiGi.CMS.Models.Media", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AlternateText")
+                        .HasColumnType("text");
+
+                    b.Property<bool>("MarkedForDeletion")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset?>("MarkedForDeletionAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int>("MediaType")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("UploadedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Media");
+                });
+
             modelBuilder.Entity("ZiGi.CMS.Models.Post", b =>
                 {
                     b.Property<Guid>("Id")
@@ -260,20 +290,15 @@ namespace ZiGi.CMS.Data.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<string>("AlternateText")
-                        .HasColumnType("text");
-
                     b.Property<int>("Fit")
                         .HasColumnType("integer");
 
-                    b.Property<bool>("IsMarkedForDeletion")
-                        .HasColumnType("boolean");
-
-                    b.Property<string>("MediaUrl")
-                        .IsRequired()
-                        .HasColumnType("text");
+                    b.Property<Guid>("MediaId")
+                        .HasColumnType("uuid");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("MediaId");
 
                     b.ToTable("PostThumbnails");
                 });
@@ -441,6 +466,17 @@ namespace ZiGi.CMS.Data.Migrations
                     b.Navigation("Thumbnail");
 
                     b.Navigation("Title");
+                });
+
+            modelBuilder.Entity("ZiGi.CMS.Models.PostObjects.Thumbnail", b =>
+                {
+                    b.HasOne("ZiGi.CMS.Models.Media", "Media")
+                        .WithMany()
+                        .HasForeignKey("MediaId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Media");
                 });
 
             modelBuilder.Entity("ZiGi.CMS.Models.CalendarEvent", b =>
